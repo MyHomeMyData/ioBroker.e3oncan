@@ -91,7 +91,7 @@
       "args": {
         "desc": "",
         "info": "",
-        "acc": "ro"
+        "acc": "rw"
       }
     }
   },
@@ -103,7 +103,7 @@
       "args": {
         "desc": "",
         "info": "",
-        "acc": "ro"
+        "acc": "rw"
       }
     }
   },
@@ -115,7 +115,7 @@
       "args": {
         "desc": "",
         "info": "",
-        "acc": "ro"
+        "acc": "rw"
       }
     }
   },
@@ -127,7 +127,7 @@
       "args": {
         "desc": "",
         "info": "",
-        "acc": "ro"
+        "acc": "rw"
       }
     }
   },
@@ -139,7 +139,7 @@
       "args": {
         "desc": "",
         "info": "",
-        "acc": "ro"
+        "acc": "rw"
       }
     }
   },
@@ -151,7 +151,7 @@
       "args": {
         "desc": "",
         "info": "",
-        "acc": "ro"
+        "acc": "rw"
       }
     }
   },
@@ -163,7 +163,7 @@
       "args": {
         "desc": "",
         "info": "",
-        "acc": "ro"
+        "acc": "rw"
       }
     }
   },
@@ -175,7 +175,7 @@
       "args": {
         "desc": "",
         "info": "",
-        "acc": "ro"
+        "acc": "rw"
       }
     }
   },
@@ -30331,5 +30331,5 @@
       }
     }
   },
-  "Version": "20261125"
+  "Version": "20261127"
 }

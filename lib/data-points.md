@@ -210,13 +210,15 @@ The adapter will log `Variant datapoint ... is protected by user. Update skipped
 
 ### WORK IN PROGRESS
 
-**Common data points (didsE3.json, v20261125)**
+**Common data points (didsE3.json, v20261128)**
 
 * **DIDs 631–634 `CentralHeating…CircuitName`**: generic length changed from 12 to 40 bytes, like 627–630.
+* **DIDs 627–634 `CentralHeating…CircuitName`**: access changed to `rw`.
+* **DIDs 873 `LegionellaProtectionActivation`, 875 `LegionellaProtectionStartTime`, 876 `LegionellaProtectionWeekday`**: access changed to `rw` (hygiene program of the ViCare app). Refer to open3e PR #418.
 
-**Variant data points (didsE3var.json, v20261125)**
+**Variant data points (didsE3var.json, v20261127)**
 
-* **DIDs 627–634 `CentralHeating…CircuitName`**: the 12-byte variants of 627–630 are replaced by one variant with **variable length** (length 0) for each of 627–634. Some devices (e.g. Vitodens) send the circuit name in the length of the name plus a terminating zero, and the length changes when the name is changed in ViCare. These names were stored as raw `DeviceSpecific` data points so far. On adapter start, existing definitions are switched to the new variant, the `DeviceSpecific` states are replaced by the named states. Definitions stored with exactly the common length (40 bytes, devices with fixed length) are switched to the common definition instead, so values are padded when writing. Data points with variable length are not written using service 0x77. Refer to open3e discussion #415.
+* **DIDs 627–634 `CentralHeating…CircuitName`**: the 12-byte variants of 627–630 are replaced by one variant with **variable length** (length 0) for each of 627–634. Some devices (e.g. Vitodens) send the circuit name in the length of the name plus a terminating zero, and the length changes when the name is changed in ViCare. These names were stored as raw `DeviceSpecific` data points so far. On adapter start, existing definitions are switched to the new variant, the `DeviceSpecific` states are replaced by the named states. Definitions stored with exactly the common length (40 bytes, devices with fixed length) are switched to the common definition instead, so values are padded when writing. Data points with variable length are not written using service 0x77. Access `rw`. Refer to open3e discussion #415 and PR #417.
 
 ### v1.4.0 (2026-11-25)
 

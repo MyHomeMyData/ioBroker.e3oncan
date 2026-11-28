@@ -431,6 +431,8 @@ If you enjoyed this project — or just feeling generous, consider buying me a b
 * (MyHomeMyData) Names of heating circuits (DIDs 627–634) are decoded in any length up to 40 bytes, also after renaming in ViCare. So far, such names were stored as raw `DeviceSpecific` data points on some devices (e.g. Vitodens). Devices with fixed length (40 bytes) keep it, values are padded when writing. Existing installations are switched on adapter start: states `06xx_DeviceSpecific` are replaced by `06xx_CentralHeating…CircuitName` - pls. check scripts using the old names. Details see [data-points.md](lib/data-points.md#work-in-progress)
 * (MyHomeMyData) Data point scan removes outdated variant definitions of a device when the device matches the common definition
 * (MyHomeMyData) Data points with variable length are not written using service 0x77
+* (MyHomeMyData) Update of list of data points for E3 devices to versions 20261128 (common) and 20261127 (variants): circuit names 627–634 and DIDs 873, 875, 876 (hygiene program of the ViCare app) are marked as writable (`rw`), details see [data-points.md](lib/data-points.md#work-in-progress)
+* (MyHomeMyData) Text data points (e.g. circuit names) containing a NUL character are not written
 * (MyHomeMyData) Fix: after a data point scan, writing was refused ("Writing not allowed") until the adapter was restarted
 
 ### 1.4.0 (2026-11-25)
