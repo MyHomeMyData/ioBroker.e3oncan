@@ -433,6 +433,7 @@ If you enjoyed this project — or just feeling generous, consider buying me a b
 * (MyHomeMyData) Data points with variable length are not written using service 0x77
 * (MyHomeMyData) Update of list of data points for E3 devices to versions 20261128 (common) and 20261127 (variants): circuit names 627–634 and DIDs 873, 875, 876 (hygiene program of the ViCare app) are marked as writable (`rw`), details see [data-points.md](lib/data-points.md#work-in-progress)
 * (MyHomeMyData) Text data points (e.g. circuit names) containing a NUL character are not written
+* (MyHomeMyData) Gateway: a device scan that did not complete (e.g. the gateway restarted during its scan) is reported as failed, incl. the reset reason reported by the gateway; the list of devices is not changed. Short periods without answer of the gateway (up to 30 s) are tolerated
 * (MyHomeMyData) Fix: invalid data point numbers (e.g. typo `[627.628,629]` in `cmnd.udsReadByDid`, or in the list of data points of a schedule) created states with an empty folder name. Such commands are ignored now with a warning; invalid entries of a schedule are skipped
 * (MyHomeMyData) Fix: after a data point scan, writing was refused ("Writing not allowed") until the adapter was restarted
 
