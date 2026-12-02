@@ -37,6 +37,7 @@ const uds = require('./lib/canUds');
 const udsGateway = require('./lib/canUdsGateway');
 const gatewayChannel = require('./lib/canGatewayChannel');
 const udsScan = require('./lib/udsScan');
+const { busGuardService } = require('./lib/busGuardService');
 
 class E3oncan extends utils.Adapter {
     /**
@@ -97,6 +98,8 @@ class E3oncan extends utils.Adapter {
         //this.udsDidsLimits = { min: 256, max: 268 }; // Min. and max. numerical value of dids for scan of data points. Should meet range defined in didsE3,json
         this.udsDidsLimits = { min: 256, max: 3338 }; // Min. and max. numerical value of dids for scan of data points. Should meet range defined in didsE3,json
         this.scanIsRunning = false; // Device scan or data point scan in progress; only one at a time
+        this.busGuard = null; // Local bus guard of the UDS bus (lib/busGuard.js), used by the UDS workers
+        this.busGuardSvc = new busGuardService(this); // States, gateway mirror and release of the bus guard
 
         //this.on('install', this.onInstall.bind(this));
         this.on('ready', this.onReady.bind(this));
@@ -282,6 +285,20 @@ class E3oncan extends utils.Adapter {
                 this.onCanMsgExt,
                 this.onCanExtStopped,
             );
+        }
+
+        // Bus guard of the UDS bus: no requests while another device programs a control unit
+        if (this.channelExt) {
+            await this.busGuardSvc.start({
+                // @ts-expect-error AdapterConfig
+                transport: this.config.canExtTransport || 'local',
+                // @ts-expect-error AdapterConfig
+                gatewayUrl: this.config.canExtGatewayUrl,
+                // @ts-expect-error AdapterConfig
+                enabled: this.config.busGuardEnabled !== false,
+                // @ts-expect-error AdapterConfig
+                holdMin: this.config.busGuardHoldMin,
+            });
         }
 
         // Setup internal CAN bus if required
@@ -845,6 +862,13 @@ class E3oncan extends utils.Adapter {
     }
 
     /**
+     * @returns {string} Description of the state of the bus guard, e.g. for logs
+     */
+    busGuardText() {
+        return this.busGuardSvc.text();
+    }
+
+    /**
      * REST base URLs of all buses configured as gateway transport.
      *
      * @returns {string[]}  REST base URLs, empty if no bus uses a gateway
@@ -1053,7 +1077,7 @@ class E3oncan extends utils.Adapter {
         }
         for (const worker of Object.values(this.E3UdsWorkers)) {
             await worker.startup(this, 'normal');
-            this.subscribeStates(`${this.namespace}.${worker.config.stateBase}.*`, this.onStateChange);
+            this.subscribeStates(`${this.namespace}.${worker.config.stateBase}.*`);
             await this.udsScanWorker.sleep(this, this.udsTimeDelta);
         }
     }
@@ -1067,6 +1091,7 @@ class E3oncan extends utils.Adapter {
         try {
             const tStart = new Date().getTime();
             this.stoppingInstance = true;
+            await this.busGuardSvc.stop();
             // Stop UDS workers:
             for (const toh of Object.values(this.udsTimeoutHandles)) {
                 await this.clearTimeout(toh);
@@ -1149,6 +1174,9 @@ class E3oncan extends utils.Adapter {
      * @param {ioBroker.State | null | undefined} state State
      */
     onStateChange(id, state) {
+        if (this.busGuardSvc.onStateChange(id, state)) {
+            return;
+        }
         if (state && !state.ack) {
             // The state was changed and ack == false
             this.log.silly(`state ${id} changed: ${state.val} (ack = ${state.ack})`);
@@ -1512,6 +1540,7 @@ class E3oncan extends utils.Adapter {
     }
 
     onCanMsgExt(msg) {
+        this.busGuardSvc.note(msg);
         if (
             this.e380Collect97Channel === 'ext' &&
             this.e380Collect97 &&

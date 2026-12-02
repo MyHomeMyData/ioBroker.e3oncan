@@ -241,7 +241,9 @@
     "tableUdsDids": [],
     "saveDidsOnScan": true,
     "canExtGatewayMqttPassword": "",
-    "canIntGatewayMqttPassword": ""
+    "canIntGatewayMqttPassword": "",
+    "busGuardEnabled": true,
+    "busGuardHoldMin": 10
   },
   "objects": [],
   "instanceObjects": [

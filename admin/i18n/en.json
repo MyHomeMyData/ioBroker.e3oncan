@@ -104,5 +104,10 @@
     "Must match the gateway's own mqtt.baseTopic setting (its /api/settings), not necessarily the firmware default.": "Must match the gateway's own mqtt.baseTopic setting (its /api/settings), not necessarily the firmware default.",
     "Symbol '.' not allowed in 'Device state name'!": "Symbol '.' not allowed in 'Device state name'!",
     "open3e-esp32 gateway": "open3e-esp32 gateway",
-    "Scan status": "Scan status"
+    "Scan status": "Scan status",
+    "Bus guard": "Bus guard",
+    "No requests while another device is programming a control unit (commissioning, software update). Recommended, especially on the internal CAN bus.": "No requests while another device is programming a control unit (commissioning, software update). Recommended, especially on the internal CAN bus.",
+    "Hold time (minutes)": "Hold time (minutes)",
+    "After the last programming-type message of another device, nothing is sent for this time.": "After the last programming-type message of another device, nothing is sent for this time.",
+    "Bus guard: the gateway uses its own bus guard. Its state is shown in info.busguard.": "Bus guard: the gateway uses its own bus guard. Its state is shown in info.busguard."
 }

@@ -104,5 +104,10 @@
     "Must match the gateway's own mqtt.baseTopic setting (its /api/settings), not necessarily the firmware default.": "Должно совпадать с настройкой mqtt.baseTopic шлюза (см. /api/settings), необязательно со значением по умолчанию прошивки.",
     "Symbol '.' not allowed in 'Device state name'!": "Символ «.» не допускается в «Имени состояния устройства»!",
     "open3e-esp32 gateway": "Шлюз open3e-esp32",
-    "Scan status": "Статус сканирования"
+    "Scan status": "Статус сканирования",
+    "Bus guard": "Защита шины",
+    "No requests while another device is programming a control unit (commissioning, software update). Recommended, especially on the internal CAN bus.": "Запросы не отправляются, пока другое устройство программирует блок управления (ввод в эксплуатацию, обновление ПО). Рекомендуется, особенно на внутренней шине CAN.",
+    "Hold time (minutes)": "Время блокировки (минуты)",
+    "After the last programming-type message of another device, nothing is sent for this time.": "После последнего сообщения программирования другого устройства в течение этого времени ничего не отправляется.",
+    "Bus guard: the gateway uses its own bus guard. Its state is shown in info.busguard.": "Защита шины: шлюз использует собственную защиту шины. Её состояние отображается в info.busguard."
 }
