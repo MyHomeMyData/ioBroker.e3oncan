@@ -19,6 +19,7 @@
 ## Table of contents
 
 - [Overview](#overview)
+- [What's new in v1.5.0](#whats-new-in-v150)
 - [What's new in v1.4.0](#whats-new-in-v140)
 - [What's new in v1.3.0](#whats-new-in-v130)
 - [What's new in v1.2.0](#whats-new-in-v120)
@@ -60,6 +61,14 @@ Which modes are available depends on your device topology. See the [device topol
 
 > Important parts of this adapter are based on the [open3e](https://github.com/open3e) project.
 > A Python-based collect-only implementation using MQTT is available at [E3onCAN](https://github.com/MyHomeMyData/E3onCAN).
+
+---
+
+## What's new in v1.5.0
+
+- **Bus guard:** The adapter sends no requests while another device is programming a control unit (commissioning, software update), e.g. on the internal CAN bus of Vitocal 200-A ie. The function is the same as in open3e and open3e-esp32. It is switched on by default; the state is shown in `info.busguard`, the settings are on the **CAN Adapter** tab. With the gateway, the gateway's own bus guard is shown and used. See [Bus guard](#bus-guard).
+- **Names of heating circuits** (DIDs 627–634) are decoded in any length up to 40 bytes, also after renaming in ViCare, and can be written. On some devices (e.g. Vitodens) these names were stored as raw `06xx_DeviceSpecific` data points so far. They are switched on adapter start to `06xx_CentralHeating…CircuitName` - **please check scripts using the old names**. Details see [data-points.md](lib/data-points.md#work-in-progress).
+- Further changes see [Changelog](#changelog).
 
 ---
 
