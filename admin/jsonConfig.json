@@ -149,6 +149,45 @@
                     "default": false,
                     "newLine": true
                 },
+                "busGuardEnabled": {
+                    "xs": 12,
+                    "sm": 4,
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4,
+                    "type": "checkbox",
+                    "label": "Bus guard",
+                    "tooltip": "No requests while another device is programming a control unit (commissioning, software update). Recommended, especially on the internal CAN bus.",
+                    "default": true,
+                    "newLine": true,
+                    "hidden": "data.canExtTransport === 'gateway'"
+                },
+                "busGuardHoldMin": {
+                    "xs": 12,
+                    "sm": 3,
+                    "md": 3,
+                    "lg": 3,
+                    "xl": 3,
+                    "type": "number",
+                    "label": "Hold time (minutes)",
+                    "tooltip": "After the last programming-type message of another device, nothing is sent for this time.",
+                    "min": 1,
+                    "max": 120,
+                    "default": 10,
+                    "newLine": false,
+                    "hidden": "data.canExtTransport === 'gateway' || data.busGuardEnabled === false"
+                },
+                "busGuardGatewayTxt": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12,
+                    "type": "staticText",
+                    "text": "Bus guard: the gateway uses its own bus guard. Its state is shown in info.busguard.",
+                    "newLine": true,
+                    "hidden": "data.canExtTransport !== 'gateway'"
+                },
                 "canIntHeader": {
                     "type": "header",
                     "text": "Second CAN Adapter",

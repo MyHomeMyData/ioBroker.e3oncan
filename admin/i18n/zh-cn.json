@@ -104,5 +104,10 @@
     "Must match the gateway's own mqtt.baseTopic setting (its /api/settings), not necessarily the firmware default.": "必须与网关自身的 mqtt.baseTopic 设置一致（参见 /api/settings），不一定与固件默认值相同。",
     "Symbol '.' not allowed in 'Device state name'!": "“设备状态名称”中不允许使用符号“.”！",
     "open3e-esp32 gateway": "open3e-esp32 网关",
-    "Scan status": "扫描状态"
+    "Scan status": "扫描状态",
+    "Bus guard": "总线保护",
+    "No requests while another device is programming a control unit (commissioning, software update). Recommended, especially on the internal CAN bus.": "当其他设备正在对控制单元编程（调试、软件更新）时不发送请求。建议启用，尤其是在内部 CAN 总线上。",
+    "Hold time (minutes)": "锁定时间（分钟）",
+    "After the last programming-type message of another device, nothing is sent for this time.": "在其他设备的最后一条编程消息之后，在此时间内不发送任何内容。",
+    "Bus guard: the gateway uses its own bus guard. Its state is shown in info.busguard.": "总线保护：网关使用其自身的总线保护。其状态显示在 info.busguard 中。"
 }
