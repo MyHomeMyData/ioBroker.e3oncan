@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "e3oncan",
-    "version": "1.5.0",
+    "version": "1.5.1",
     "news": {
       "1.5.1": {
         "en": "Update of list of data points for E3 devices to version 20261212 (common): noise reduction (DIDs 2540 and 1439–1445) is decoded and can be written, compressor speed statistics added to DID 2369, details see [data-points.md](lib/data-points.md#v151). The tree objects of these data points and of DID 2370 are recreated on adapter start - pls. check scripts using the fields `Unknown…` or the raw values\nFix: the end time 24:00 of a time schedule was shown as 00:00:00, and writing the schedule back changed it to 0:00 on the device",
@@ -93,19 +93,6 @@
         "pl": "Naprawiono brak aktualizacji metadanych (jednostka, opis), gdy użytkownik zmienia definicję punktu danych konkretnego urządzenia",
         "uk": "Виправлено відсутнє оновлення метаданих (одиниця, опис), коли користувач змінює визначення точки даних для конкретного пристрою",
         "zh-cn": "修复了用户更改设备特定数据点定义时元数据（单位、描述）更新缺失的问题。"
-      },
-      "1.1.1": {
-        "en": "Update of list of data points for E3 devices to version 20260705 (common)\nFixed duplicate display of variant data points in data point list of WebUI",
-        "de": "Aktualisierung der Liste der Datenpunkte für E3-Geräte auf Version 20260705 für gemeinsame Datenpunkte\nDoppelte Anzeige von varianten Datenpunkten in der Datenpunktliste der WebUI behoben",
-        "ru": "Обновление списка параметров данных для устройств E3 до версии 20260705 (общая).\nИсправлено дублирование отображения вариантов точек данных в списке точек данных веб-интерфейса.",
-        "pt": "Atualização da lista de pontos de dados para dispositivos E3 para a versão 20260705 (comum)\nCorrigida a exibição duplicada de pontos de dados variantes na lista de pontos de dados da interface web.",
-        "nl": "Update van de lijst met gegevenspunten voor E3-apparaten naar versie 20260705 (algemeen)\nDe dubbele weergave van variantgegevenspunten in de gegevenspuntenlijst van de webinterface is gecorrigeerd.",
-        "fr": "Mise à jour de la liste des points de données pour les périphériques E3 vers la version 20260705 (commune)\nCorrection de l'affichage en double des points de données de variantes dans la liste des points de données de l'interface Web",
-        "it": "Aggiornamento dell'elenco dei punti dati per i dispositivi E3 alla versione 20260705 (comune)\nRisolto il problema di visualizzazione duplicata dei punti dati delle varianti nell'elenco dei punti dati dell'interfaccia Web.",
-        "es": "Actualización de la lista de puntos de datos para dispositivos E3 a la versión 20260705 (común).\nSe corrigió la visualización duplicada de puntos de datos de variantes en la lista de puntos de datos de la interfaz web.",
-        "pl": "Aktualizacja listy punktów danych dla urządzeń E3 do wersji 20260705 (wspólna)\nNaprawiono duplikację wyświetlania punktów danych wariantów na liście punktów danych interfejsu WebUI",
-        "uk": "Оновлення списку точок даних для пристроїв E3 до версії 20260705 (загальна)\nВиправлено дублювання відображення варіантів точок даних у списку точок даних WebUI",
-        "zh-cn": "将 E3 设备的数据点列表更新至版本 20260705（通用）\n修复了 WebUI 数据点列表中重复显示变体数据点的问题。"
       }
     },
     "titleLang": {
