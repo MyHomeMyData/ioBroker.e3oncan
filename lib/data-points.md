@@ -208,6 +208,32 @@ The adapter will log `Variant datapoint ... is protected by user. Update skipped
 
 ## Changelog of Data Point Definitions
 
+### v1.5.2
+
+**Common data points (didsE3.json, v20261230)**
+
+* **DIDs 451 `ExternalAlternatingCurrentPowerSetpoint`, 1587 `ExternalAlternatingCurrentPowerSetpointMetaData`, 1588 `AlternatingCurrentPowerSetpoint`, 1589 `AlternatingCurrentPowerSetpointMetaData`**: decoded (previously raw). 451 and 1588 contain `ActivePower` in W (positive: discharge, negative: charge) and `Unknown` (write `0000`), 1587 and 1589 contain the permitted range `Minimum` and `Maximum` in W.
+* **DID 921 `ExternalAccessInProgress`**: access changed to `rw`. On a Vitocharge VX3, `Mode` 6 activates the external setpoint 451 within the range 1587, `Mode` 0 returns to normal operation. This way the battery can be charged from the grid or held. The setpoint has no known time limit, so make sure to switch it off again. Confirmed on two VX3 with Vitocal, not yet tested on a VX3 without Vitocal. Refer to [open3e discussion #219](https://github.com/open3e/open3e/discussions/219#discussioncomment-20881656).
+* **DID 272 `DomesticHotWaterFlowSensor`**: decoded (previously raw): `Actual`, `Minimum`, `Maximum`, `Average` in l/min, `SensorStatus` and `TapActive`. Refer to open3e discussion #442.
+* **DID 386 `DiverterValveTargetPosition`**: decoded as enumeration (0: CentralHeating, 1: MidPosition, 2: DomesticHotWater, 3: Driving), previously a number. Refer to open3e discussion #442.
+* **DID 1138 `AccentLedBar`**: decoded as enumeration (0: Off, 1: On; previously raw) and access changed to `rw`. Writable on the main control unit, the HMI rejects writing. Refer to E3onCAN PR #36.
+* **DID 1411 `ResetServiceInterval`**: access changed to `rw`. Writing 1 resets the service interval (reported for a Vitodens 100-W). Refer to open3e discussion #437.
+* **DID 1606 `IntervalStrategyProperties`**: `IntegralValue` is scaled by 1/10, unit K x min. A raw value of 500 is shown as 50 as in the service menu, previously as 500. **If you write this data point, divide your values by 10.** Refer to open3e discussion #442.
+* **DIDs 1603, 1824, 1832**: units and descriptions corrected or added (`String3` of 1832 is in A). Values are unchanged.
+
+The `tree` objects of DIDs 272, 386, 451, 1138, 1587, 1588 and 1589 are recreated on adapter start, refer to [What happens on adapter start and after updates](#what-happens-on-adapter-start-and-after-updates). Changed units, descriptions and access information are shown after a new data point scan.
+
+**Variant data points (didsE3var.json, v20261227)**
+
+* **DIDs 257, 259, 261–266 (message lists)**: variants with 5 entries (length 62 or 64), e.g. for Vitodens 100-W. Refer to open3e discussion #437.
+* **DIDs 961 `SecurityAlgorithmNumber`** (length 1), **1047 `TimeSeriesRecordedFlowTemperatureSensor`** (length 55) and **1093 `ExhaustPipeLength`** (length 3): variants for Vitodens.
+
+On affected devices, the states `<DID>_DeviceSpecific` are replaced by states with the name of the data point on adapter start.
+
+**Enumerations (v20261228)**
+
+* Added `DiverterValvePositions` (DID 386) and `AccentLedBarStates` (DID 1138).
+
 ### v1.5.1
 
 **Common data points (didsE3.json, v20261212)**
