@@ -29,7 +29,7 @@
   ],
   "dependencies": {
     "@iobroker/adapter-core": "^3.4.3",
-    "mqtt": "^5.16.1",
+    "mqtt": "^5.17.0",
     "socketcan": "^4.3.2"
   },
   "devDependencies": {
