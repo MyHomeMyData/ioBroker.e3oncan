@@ -651,7 +651,12 @@ class E3oncan extends utils.Adapter {
                                   (Number(didLen) !== 0 ? storage.variableLengthDef(did, Number(didLen)) : null);
                             if (!newDef) {
                                 // No variant definition for stored length available, skip this did
-                                if (devDids.didsDictDevCom[did]?.len !== didLen) {
+                                if (oldDef.codec === 'RawCodec') {
+                                    // Never decoded on this device, e.g. empty message lists of the backend gateway
+                                    this.log.info(
+                                        `  > Variant did ${did}: no definition for length ${String(didLen)} available. Raw data is kept.`,
+                                    );
+                                } else if (devDids.didsDictDevCom[did]?.len !== didLen) {
                                     this.log.warn(
                                         `  > Variant did ${did}: no definition for length ${String(didLen)} found in didsE3var. Skipping.`,
                                     );

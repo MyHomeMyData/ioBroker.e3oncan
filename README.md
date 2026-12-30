@@ -454,6 +454,10 @@ If you enjoyed this project — or just feeling generous, consider buying me a b
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (MyHomeMyData) Update of list of data points for E3 devices to versions 20261230 (common) and 20261227 (variants): DIDs 272, 386, 451, 1138 and 1587–1589 are decoded, DIDs 921, 1138 and 1411 can be written, shorter message lists of Vitodens 100-W added, details see [data-points.md](lib/data-points.md#v152). The tree objects of the decoded data points are recreated on adapter start - pls. check scripts using the previous values
+* (MyHomeMyData) DID 1606: `IntegralValue` is scaled by 1/10 now (50 instead of 500), as in the service menu - pls. divide by 10 when writing this value
+
 ### 1.5.1 (2026-12-18)
 * (MyHomeMyData) Update of list of data points for E3 devices to version 20261212 (common): noise reduction (DIDs 2540 and 1439–1445) is decoded and can be written, compressor speed statistics added to DID 2369, details see [data-points.md](lib/data-points.md#v151). The tree objects of these data points and of DID 2370 are recreated on adapter start - pls. check scripts using the fields `Unknown…` or the raw values
 * (MyHomeMyData) Fix: the end time 24:00 of a time schedule was shown as 00:00:00, and writing the schedule back changed it to 0:00 on the device

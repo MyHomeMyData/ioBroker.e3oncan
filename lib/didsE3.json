@@ -1015,12 +1015,92 @@
     }
   },
   "272": {
-    "codec": "RawCodec",
+    "codec": "O3EComplexType",
     "len": 10,
     "id": "DomesticHotWaterFlowSensor",
     "args": {
-      "desc": "",
-      "info": "",
+      "subTypes": [
+        {
+          "codec": "O3EInt16",
+          "len": 2,
+          "id": "Actual",
+          "args": {
+            "scale": 10.0,
+            "signed": false,
+            "decimals": 0,
+            "unit": "l/min",
+            "desc": "",
+            "info": "",
+            "acc": ""
+          }
+        },
+        {
+          "codec": "O3EInt16",
+          "len": 2,
+          "id": "Minimum",
+          "args": {
+            "scale": 10.0,
+            "signed": false,
+            "decimals": 0,
+            "unit": "l/min",
+            "desc": "",
+            "info": "",
+            "acc": ""
+          }
+        },
+        {
+          "codec": "O3EInt16",
+          "len": 2,
+          "id": "Maximum",
+          "args": {
+            "scale": 10.0,
+            "signed": false,
+            "decimals": 0,
+            "unit": "l/min",
+            "desc": "",
+            "info": "",
+            "acc": ""
+          }
+        },
+        {
+          "codec": "O3EInt16",
+          "len": 2,
+          "id": "Average",
+          "args": {
+            "scale": 10.0,
+            "signed": false,
+            "decimals": 0,
+            "unit": "l/min",
+            "desc": "",
+            "info": "",
+            "acc": ""
+          }
+        },
+        {
+          "codec": "O3EEnum",
+          "len": 1,
+          "id": "SensorStatus",
+          "args": {
+            "listStr": "SensorStates",
+            "desc": "",
+            "info": "",
+            "acc": ""
+          }
+        },
+        {
+          "codec": "O3EByteVal",
+          "len": 1,
+          "id": "TapActive",
+          "args": {
+            "unit": "",
+            "desc": "Domestic hot water tapping active (0: no, 1: yes)",
+            "info": "",
+            "acc": ""
+          }
+        }
+      ],
+      "desc": "Domestic hot water flow sensor",
+      "info": "[Link](https://github.com/open3e/open3e/discussions/442)",
       "acc": "ro"
     }
   },
@@ -4211,13 +4291,13 @@
     }
   },
   "386": {
-    "codec": "O3EByteVal",
+    "codec": "O3EEnum",
     "len": 1,
     "id": "DiverterValveTargetPosition",
     "args": {
-      "unit": "",
-      "desc": "",
-      "info": "",
+      "listStr": "DiverterValvePositions",
+      "desc": "Requested position of the diverter valve",
+      "info": "[Link](https://github.com/open3e/open3e/discussions/442)",
       "acc": "rw"
     }
   },
@@ -6126,12 +6206,38 @@
     }
   },
   "451": {
-    "codec": "RawCodec",
+    "codec": "O3EComplexType",
     "len": 4,
     "id": "ExternalAlternatingCurrentPowerSetpoint",
     "args": {
-      "desc": "",
-      "info": "",
+      "subTypes": [
+        {
+          "codec": "O3EInt16",
+          "len": 2,
+          "id": "ActivePower",
+          "args": {
+            "scale": 1.0,
+            "signed": true,
+            "decimals": 0,
+            "unit": "W",
+            "desc": "",
+            "info": "",
+            "acc": ""
+          }
+        },
+        {
+          "codec": "RawCodec",
+          "len": 2,
+          "id": "Unknown",
+          "args": {
+            "desc": "",
+            "info": "",
+            "acc": ""
+          }
+        }
+      ],
+      "desc": "External setpoint for AC power of inverter, positive: discharge, negative: charge. Limited by 1587, effective only if 921 Mode is set. Confirmed for Vitocharge VX3. Write Unknown as 0000",
+      "info": "[Link](https://github.com/open3e/open3e/discussions/219#discussioncomment-20881656)",
       "acc": "rw"
     }
   },
@@ -13368,9 +13474,9 @@
           }
         }
       ],
-      "desc": "External requesting system. Mode: selected system (0: none, 1: DIO module, 2: BACnet, 3: KNX, 4: Modbus, 5: EEBus, 6: plug). State: connection status, same values (0: no connection)",
-      "info": "",
-      "acc": "ro"
+      "desc": "External requesting system. Mode: selected system (0: none, 1: DIO module, 2: BACnet, 3: KNX, 4: Modbus, 5: EEBus, 6: plug). State: connection status, same values (0: no connection). On Vitocharge VX3, writing Mode 6 activates the external setpoint 451, Mode 0 returns to normal operation. State is set by the device",
+      "info": "[Link](https://github.com/open3e/open3e/discussions/219#discussioncomment-20881656)",
+      "acc": "rw"
     }
   },
   "922": {
@@ -15717,13 +15823,14 @@
     }
   },
   "1138": {
-    "codec": "RawCodec",
+    "codec": "O3EEnum",
     "len": 1,
     "id": "AccentLedBar",
     "args": {
-      "desc": "",
-      "info": "",
-      "acc": "ro"
+      "listStr": "AccentLedBarStates",
+      "desc": "Lightguide (LED bar) of the device, 0: off, 1: on. Writable on the main ECU, the HMI rejects writing",
+      "info": "[Link](https://github.com/MyHomeMyData/E3onCAN/pull/36)",
+      "acc": "rw"
     }
   },
   "1139": {
@@ -39499,9 +39606,9 @@
     "id": "ResetServiceInterval",
     "args": {
       "unit": "",
-      "desc": "",
-      "info": "",
-      "acc": "ro"
+      "desc": "Write 1 to reset the service interval, reads back 0",
+      "info": "[Link](https://github.com/open3e/open3e/discussions/437)",
+      "acc": "rw"
     }
   },
   "1415": {
@@ -41042,32 +41149,118 @@
     }
   },
   "1587": {
-    "codec": "RawCodec",
+    "codec": "O3EComplexType",
     "len": 4,
     "id": "ExternalAlternatingCurrentPowerSetpointMetaData",
     "args": {
-      "desc": "",
-      "info": "",
+      "subTypes": [
+        {
+          "codec": "O3EInt16",
+          "len": 2,
+          "id": "Minimum",
+          "args": {
+            "scale": 1.0,
+            "signed": true,
+            "decimals": 0,
+            "unit": "W",
+            "desc": "",
+            "info": "",
+            "acc": ""
+          }
+        },
+        {
+          "codec": "O3EInt16",
+          "len": 2,
+          "id": "Maximum",
+          "args": {
+            "scale": 1.0,
+            "signed": true,
+            "decimals": 0,
+            "unit": "W",
+            "desc": "",
+            "info": "",
+            "acc": ""
+          }
+        }
+      ],
+      "desc": "Permitted range for external setpoint 451. Confirmed for Vitocharge VX3",
+      "info": "[Link](https://github.com/open3e/open3e/discussions/219#discussioncomment-20881656)",
       "acc": "rw"
     }
   },
   "1588": {
-    "codec": "RawCodec",
+    "codec": "O3EComplexType",
     "len": 4,
     "id": "AlternatingCurrentPowerSetpoint",
     "args": {
-      "desc": "",
-      "info": "",
+      "subTypes": [
+        {
+          "codec": "O3EInt16",
+          "len": 2,
+          "id": "ActivePower",
+          "args": {
+            "scale": 1.0,
+            "signed": true,
+            "decimals": 0,
+            "unit": "W",
+            "desc": "",
+            "info": "",
+            "acc": ""
+          }
+        },
+        {
+          "codec": "RawCodec",
+          "len": 2,
+          "id": "Unknown",
+          "args": {
+            "desc": "",
+            "info": "",
+            "acc": ""
+          }
+        }
+      ],
+      "desc": "Setpoint for AC power of inverter currently in use, before limitation by 1587. With 921 Mode 0 it shows the internal setpoint of the energy manager. Actual power see 1824",
+      "info": "[Link](https://github.com/open3e/open3e/discussions/219#discussioncomment-20881656)",
       "acc": "rw"
     }
   },
   "1589": {
-    "codec": "RawCodec",
+    "codec": "O3EComplexType",
     "len": 4,
     "id": "AlternatingCurrentPowerSetpointMetaData",
     "args": {
-      "desc": "",
-      "info": "",
+      "subTypes": [
+        {
+          "codec": "O3EInt16",
+          "len": 2,
+          "id": "Minimum",
+          "args": {
+            "scale": 1.0,
+            "signed": true,
+            "decimals": 0,
+            "unit": "W",
+            "desc": "",
+            "info": "",
+            "acc": ""
+          }
+        },
+        {
+          "codec": "O3EInt16",
+          "len": 2,
+          "id": "Maximum",
+          "args": {
+            "scale": 1.0,
+            "signed": true,
+            "decimals": 0,
+            "unit": "W",
+            "desc": "",
+            "info": "",
+            "acc": ""
+          }
+        }
+      ],
+      "desc": "Permitted range for setpoint 1588",
+      "info": "[Link](https://github.com/open3e/open3e/discussions/219#discussioncomment-20881656)",
       "acc": "rw"
     }
   },
@@ -41295,7 +41488,7 @@
             "signed": true,
             "decimals": 0,
             "unit": "W",
-            "desc": "Active Power",
+            "desc": "Active Power at the grid connection, positive: grid supply, negative: feed-in",
             "info": "",
             "acc": ""
           }
@@ -41315,7 +41508,7 @@
           }
         }
       ],
-      "desc": "Actual Power at Point of Common Coupling",
+      "desc": "Actual Power at Point of Common Coupling (ActivePower positive: grid supply, negative: feed-in)",
       "info": "[Link](https://github.com/open3e/open3e/wiki/036-DoI-%E2%80%90-Data-points-of-Interest/#data-points-of-vx3)",
       "acc": "ro"
     }
@@ -41424,10 +41617,10 @@
           "len": 2,
           "id": "IntegralValue",
           "args": {
-            "scale": 1,
+            "scale": 10.0,
             "signed": false,
             "decimals": 0,
-            "unit": "50 K x min",
+            "unit": "K x min",
             "desc": "",
             "info": "",
             "acc": ""
@@ -44212,7 +44405,7 @@
             "scale": 1,
             "signed": true,
             "decimals": 0,
-            "unit": "",
+            "unit": "W",
             "desc": "",
             "info": "",
             "acc": ""
@@ -44226,7 +44419,7 @@
             "scale": 1,
             "signed": true,
             "decimals": 0,
-            "unit": "",
+            "unit": "W",
             "desc": "",
             "info": "",
             "acc": ""
@@ -44240,7 +44433,7 @@
             "scale": 1,
             "signed": true,
             "decimals": 0,
-            "unit": "",
+            "unit": "W",
             "desc": "",
             "info": "",
             "acc": ""
@@ -44254,15 +44447,15 @@
             "scale": 1,
             "signed": true,
             "decimals": 0,
-            "unit": "",
+            "unit": "W",
             "desc": "",
             "info": "",
             "acc": ""
           }
         }
       ],
-      "desc": "",
-      "info": "",
+      "desc": "Actual AC power of inverter, positive: output, negative: charging from grid",
+      "info": "[Link](https://github.com/open3e/open3e/discussions/219#discussioncomment-20881656)",
       "acc": "ro"
     }
   },
@@ -44610,7 +44803,7 @@
             "scale": 1.0,
             "signed": true,
             "decimals": 0,
-            "unit": "V",
+            "unit": "A",
             "desc": "",
             "info": "",
             "acc": ""
@@ -115984,5 +116177,5 @@
       "acc": "ro"
     }
   },
-  "Version": "20261212"
+  "Version": "20261230"
 }
