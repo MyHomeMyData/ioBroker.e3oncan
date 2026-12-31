@@ -454,7 +454,7 @@ If you enjoyed this project — or just feeling generous, consider buying me a b
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 1.5.2 (2026-12-31)
 * (MyHomeMyData) Update of list of data points for E3 devices to versions 20261230 (common) and 20261227 (variants): DIDs 272, 386, 451, 1138 and 1587–1589 are decoded, DIDs 921, 1138 and 1411 can be written, shorter message lists of Vitodens 100-W added, details see [data-points.md](lib/data-points.md#v152). The tree objects of the decoded data points are recreated on adapter start - pls. check scripts using the previous values
 * (MyHomeMyData) DID 1606: `IntegralValue` is scaled by 1/10 now (50 instead of 500), as in the service menu - pls. divide by 10 when writing this value
 * (MyHomeMyData) Dependencies updated because of security advisories (socketcan 4.3.3 and indirect dependencies)
@@ -489,15 +489,6 @@ If you enjoyed this project — or just feeling generous, consider buying me a b
 * (MyHomeMyData) Update of list of data points for E3 devices to version 20261101 (common) and 20261022 (variant)
 * (MyHomeMyData) Update of enumerations to version 20261116; the values of OpStates were corrected (open3e#145)
 * (MyHomeMyData) Datapoints tab: saving no longer clears the descriptions of the schedules in the configuration
-
-### 1.2.0 (2026-10-15)
-* (MyHomeMyData) Added open3e-esp32 gateway as optional connection type per CAN bus (REST for UDS, MQTT for passively received frames)
-* (MyHomeMyData) Gateway: device and data point scan run on the gateway's scan engine, with progress in the log
-* (MyHomeMyData) Gateway: energy meters and Collect devices are detected as on a local bus
-* (MyHomeMyData) Gateway: relayed CAN IDs are configured automatically on each start
-* (MyHomeMyData) Gateway: connection state follows the gateway's health; the adapter restarts itself when the gateway recovers
-* (MyHomeMyData) Requires Node.js 22.22.2 or newer, or Node.js 24.15 or newer. The adapter is tested with Node.js 22, 24 and 26
-* (MyHomeMyData) Fixed the connection state after a reconnect during the device scan: a local CAN bus that stops afterwards is now reported and sets the connection state to disconnected
 
 ### Older versions
 
